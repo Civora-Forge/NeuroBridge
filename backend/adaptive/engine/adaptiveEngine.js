@@ -52,6 +52,7 @@ import {
   validateAdaptiveEngineInput,
   validateAdaptationPlan,
   validateDecisionTrace,
+  PriorityTier,
   SafetyLevel,
   SafetyResultSchema,
 } from "@/support/schemas/supportSchemas";
@@ -156,6 +157,18 @@ function withDemoNavigationDimension(state, contextSnapshot) {
     demoNavigationBurst: value,
     _dimensions: { ...(state?._dimensions ?? {}), demoNavigationBurst: dimension },
   };
+}
+
+/**
+ * Tag learned-personalization entries with how strongly the evidence supports
+ * them (a high score for "prefer", a low one for "deprioritize"), so the best
+ * supported strategy wins its target instead of the first one registered.
+ */
+function withLearnedStrength(entry, policyState) {
+  const { strategyId, preference } = entry.action?.parameters ?? {};
+  const score = policyState?.[`${LEARNED_DIMENSION_PREFIX}${strategyId}`];
+  if (entry.tier !== PriorityTier.LEARNED_PERSONALIZATION || !isFiniteIn01(score)) return entry;
+  return { ...entry, learnedStrength: preference === "deprioritize" ? 1 - score : score };
 }
 
 function isFiniteIn01(value) {
@@ -463,7 +476,7 @@ export function decide(input = {}, options = {}) {
     preferenceEvidence.learned,
   );
   const influences = partitionInfluences(learning.influences, preferenceEvidence);
-  const triggered = learning.triggered;
+  const triggered = learning.triggered.map((entry) => withLearnedStrength(entry, policyState));
   const evidenceSuppressed = learning.suppressed;
   const focusRecommendation = recommendFocusConfiguration(normalized.role4Signals?.supportEvidence);
   const learnedFocusEntry = context?.moduleId === "support.focus_session" && focusRecommendation

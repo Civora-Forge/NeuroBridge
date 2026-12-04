@@ -138,30 +138,29 @@ describe("Tier 9 learned personalization closed loop", () => {
     expect(signals.preferredStrategyId).toBeNull();
   });
 
-  it("resolveConflicts picks the highest-priority prefer when multiple strategies cross threshold", () => {
+  it.each([
+    ["prefer", "REORDER", { guided_breathing: 0.6, grounding_exercise: 1 }, "grounding_exercise"],
+    ["prefer", "REORDER", { guided_breathing: 0.9, grounding_exercise: 0.85 }, "guided_breathing"],
+    ["deprioritize", "REDUCE", { cognitive_reframe: 0.4, micro_action: 0.1 }, "micro_action"],
+  ])("keeps the strongest %s signal when several strategies cross the threshold (%s %o)", (preference, type, scores, expected) => {
     configureAdaptiveFlags({ runtime: true, reflection: true });
-    const context = buildModuleContext("anxiety.hub");
     const { plan } = decide(
       {
         contextSnapshot: {},
-        moduleContext: context,
+        moduleContext: buildModuleContext("anxiety.hub"),
         role4Signals: {
-          strategyEffectiveness: {
-            "anxiety.hub:grounding_exercise": 0.9,
-            "anxiety.hub:guided_breathing": 0.85,
-          },
+          strategyEffectiveness: Object.fromEntries(
+            Object.entries(scores).map(([id, score]) => [`anxiety.hub:${id}`, score]),
+          ),
         },
       },
       { decisionTraceId: "tier9-conflict-test", now: 3000 },
     );
 
-    const adjustments = deriveModuleAdjustments(plan);
-    const prefer = adjustments.find(
-      (adj) => adj.type === "REORDER" && adj.target === "CONTENT",
-    );
-    // guided_breathing has preferPriority 95 > grounding_exercise 93,
-    // so it wins the per-target CONTENT conflict.
-    expect(prefer.parameters.strategyId).toBe("anxiety.hub:guided_breathing");
+    const matches = deriveModuleAdjustments(plan).filter((adj) => adj.target === "CONTENT");
+    expect(matches).toHaveLength(1);
+    expect(matches[0].type).toBe(type);
+    expect(matches[0].parameters).toMatchObject({ strategyId: `anxiety.hub:${expected}`, preference });
   });
 
   it("generates no Tier 9 actions without role4Signals", () => {
