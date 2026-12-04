@@ -34,14 +34,14 @@ const LEARNED_PRIORITY_DEPRIORITIZE = 80;
  * resolves the deterministic single winner; consumers read the strategyId via
  * the action `parameters`.
  */
-function learnedPersonalizationPolicies(strategyId, { preferPriority = LEARNED_PRIORITY_PREFER } = {}) {
+function learnedPersonalizationPolicies(strategyId) {
   const safeId = strategyId.replace(/[^a-zA-Z0-9_-]/g, "_");
   return [
     {
       id: `learned.prefer.${safeId}`,
       scope: PolicyScope.MODULE,
       tier: PriorityTier.LEARNED_PERSONALIZATION,
-      priority: preferPriority,
+      priority: LEARNED_PRIORITY_PREFER,
       triggerGroups: [
         {
           operator: TriggerGroupOperator.AND,
@@ -904,12 +904,12 @@ const moduleAdaptationSets = {
       },
       // Tier 9 learned personalization: the hub recommends the strategy
       // historically associated with favorable outcomes first, when it crossed
-      // the ≥ 0.6 threshold. A deterministic first-line order breaks same-tier
-      // ties (guided breathing, then grounding, reframing, micro-action).
-      ...learnedPersonalizationPolicies("anxiety.hub:guided_breathing", { preferPriority: 95 }),
-      ...learnedPersonalizationPolicies("anxiety.hub:grounding_exercise", { preferPriority: 93 }),
-      ...learnedPersonalizationPolicies("anxiety.hub:cognitive_reframe", { preferPriority: 91 }),
-      ...learnedPersonalizationPolicies("anxiety.hub:micro_action", { preferPriority: 89 }),
+      // the ≥ 0.6 threshold. When several qualify, the engine keeps the one
+      // with the strongest score.
+      ...learnedPersonalizationPolicies("anxiety.hub:guided_breathing"),
+      ...learnedPersonalizationPolicies("anxiety.hub:grounding_exercise"),
+      ...learnedPersonalizationPolicies("anxiety.hub:cognitive_reframe"),
+      ...learnedPersonalizationPolicies("anxiety.hub:micro_action"),
     ],
   },
   "communication.simulator": {

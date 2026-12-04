@@ -13,7 +13,8 @@
  *     suppressed (never blindly merged) and recorded in `DecisionTrace.conflicts`
  *     and `rejectedConditions`.
  *   - Precedence is categorical and deterministic: lower tier → higher numeric
- *     priority → higher confidence → fresher policy (version) → stable rule id.
+ *     priority → stronger learned score (Tier 9 only) → higher confidence →
+ *     fresher policy (version) → stable rule id.
  *   - Compatible candidates (identical parameters / no shared conflicting keys)
  *     coexist; the stage never fabricates a conflict.
  *
@@ -74,8 +75,10 @@ function finiteNumber(value) {
 
 /**
  * Deterministic D4 precedence: lower tier wins; within a tier higher numeric
- * priority; then higher confidence; then fresher policy version; finally the
- * stable rule id (ascending) so ties never rely on insertion order.
+ * priority; then the stronger learned score (`learnedStrength`, set by the
+ * engine on learned-personalization entries only); then higher confidence;
+ * then fresher policy version; finally the stable rule id (ascending) so ties
+ * never rely on insertion order.
  */
 export function compareConflictPrecedence(left, right) {
   if (left.tier !== right.tier) {
@@ -83,6 +86,11 @@ export function compareConflictPrecedence(left, right) {
   }
   if (left.priority !== right.priority) {
     return finiteNumber(right.priority) - finiteNumber(left.priority);
+  }
+  const leftStrength = finiteNumber(left.learnedStrength);
+  const rightStrength = finiteNumber(right.learnedStrength);
+  if (leftStrength !== rightStrength) {
+    return rightStrength - leftStrength;
   }
   const leftConfidence = finiteNumber(left.confidence);
   const rightConfidence = finiteNumber(right.confidence);
