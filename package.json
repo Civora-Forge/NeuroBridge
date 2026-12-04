@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "eval:adaptive": "vite-node --config vitest.config.js backend/adaptive/evaluation/run.js"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

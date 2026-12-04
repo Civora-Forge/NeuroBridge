@@ -1,0 +1,1037 @@
+{
+  "config": {
+    "users": 500,
+    "episodes": 60,
+    "feedbackRate": 0.7,
+    "worseShare": 0.35,
+    "seed": 4242
+  },
+  "banditDefaults": {
+    "priorStrength": 4,
+    "discount": 0.95
+  },
+  "learnedFitDefaults": {
+    "priorStrength": 4,
+    "switchMargin": 0.15,
+    "discount": 1
+  },
+  "criteria": [
+    {
+      "name": "People differ: gain, with the interval above zero",
+      "passed": true
+    },
+    {
+      "name": "Rules already right: loss of at most 0.5 points",
+      "passed": true
+    },
+    {
+      "name": "Preferences change: loss of at most 0.5 points",
+      "passed": true
+    },
+    {
+      "name": "Only grounding helps: gain, with the interval above zero",
+      "passed": true
+    },
+    {
+      "name": "Never silent because of feedback",
+      "passed": true
+    }
+  ],
+  "headline": {
+    "rules_fit": {
+      "random": {
+        "success": 0.4522599999998872,
+        "poorRate": 0.7387,
+        "silentRate": 0,
+        "curve": [
+          0.452719999999999,
+          0.45295999999999864,
+          0.4523199999999985,
+          0.45239999999999836,
+          0.4504799999999985,
+          0.4526799999999987
+        ],
+        "share": {
+          "physiological_breathing": 0.2622,
+          "physiological_grounding": 0.26513333333333333,
+          "cognitive_reframe": 0.2617333333333333,
+          "behavioral_micro_action": 0.21093333333333333
+        },
+        "differsFromFixed": 0.7387,
+        "vsFixed": {
+          "mean": -0.14774000000000087,
+          "low": -0.1487666666666673,
+          "high": -0.14683333333333415
+        }
+      },
+      "fixed": {
+        "success": 0.6000000000001031,
+        "poorRate": 0,
+        "silentRate": 0,
+        "curve": [
+          0.5999999999999999,
+          0.5999999999999999,
+          0.5999999999999999,
+          0.5999999999999999,
+          0.5999999999999999,
+          0.5999999999999999
+        ],
+        "share": {
+          "physiological_breathing": 0.33513333333333334,
+          "physiological_grounding": 0,
+          "cognitive_reframe": 0.3284666666666667,
+          "behavioral_micro_action": 0.3364
+        },
+        "differsFromFixed": 0,
+        "vsFixed": {
+          "mean": 0,
+          "low": 0,
+          "high": 0
+        }
+      },
+      "previous": {
+        "success": 0.59946666666677,
+        "poorRate": 0.0026666666666666666,
+        "silentRate": 0.0017333333333333333,
+        "curve": [
+          0.59948,
+          0.5981600000000001,
+          0.5993999999999998,
+          0.5998399999999998,
+          0.5999199999999999,
+          0.5999999999999999
+        ],
+        "share": {
+          "physiological_breathing": 0.3342,
+          "physiological_grounding": 0.0009333333333333333,
+          "cognitive_reframe": 0.3284666666666667,
+          "behavioral_micro_action": 0.33466666666666667
+        },
+        "differsFromFixed": 0.0026666666666666666,
+        "vsFixed": {
+          "mean": -0.0005333333333333392,
+          "low": -0.0007733333333333398,
+          "high": -0.0003133333333333368
+        }
+      },
+      "current": {
+        "success": 0.5975400000001073,
+        "poorRate": 0.0123,
+        "silentRate": 0,
+        "curve": [
+          0.5996400000000001,
+          0.5969599999999998,
+          0.5966399999999998,
+          0.5969999999999998,
+          0.5971199999999998,
+          0.59788
+        ],
+        "share": {
+          "physiological_breathing": 0.32526666666666665,
+          "physiological_grounding": 0.0117,
+          "cognitive_reframe": 0.32743333333333335,
+          "behavioral_micro_action": 0.3356
+        },
+        "differsFromFixed": 0.0123,
+        "vsFixed": {
+          "mean": -0.0024600000000000355,
+          "low": -0.0031800000000000487,
+          "high": -0.0017866666666666935
+        }
+      },
+      "greedy": {
+        "success": 0.5769333333334634,
+        "poorRate": 0.11533333333333333,
+        "silentRate": 0,
+        "curve": [
+          0.5851600000000006,
+          0.57172,
+          0.5723200000000002,
+          0.5759999999999995,
+          0.5758399999999999,
+          0.5805599999999994
+        ],
+        "share": {
+          "physiological_breathing": 0.2903,
+          "physiological_grounding": 0.09066666666666667,
+          "cognitive_reframe": 0.30106666666666665,
+          "behavioral_micro_action": 0.3179666666666667
+        },
+        "differsFromFixed": 0.11533333333333333,
+        "vsFixed": {
+          "mean": -0.02306666666666693,
+          "low": -0.025213333333333622,
+          "high": -0.021040000000000225
+        }
+      },
+      "thompson": {
+        "success": 0.5083866666666869,
+        "poorRate": 0.4580666666666667,
+        "silentRate": 0,
+        "curve": [
+          0.5110800000000006,
+          0.5069200000000005,
+          0.5072800000000005,
+          0.5087999999999998,
+          0.5074000000000001,
+          0.5088400000000003
+        ],
+        "share": {
+          "physiological_breathing": 0.28196666666666664,
+          "physiological_grounding": 0.20933333333333334,
+          "cognitive_reframe": 0.26603333333333334,
+          "behavioral_micro_action": 0.24266666666666667
+        },
+        "differsFromFixed": 0.4580666666666667,
+        "vsFixed": {
+          "mean": -0.09161333333333398,
+          "low": -0.0933800000000006,
+          "high": -0.09002000000000056
+        }
+      },
+      "oracle": {
+        "success": 0.6000000000001031,
+        "poorRate": 0,
+        "silentRate": 0,
+        "curve": [
+          0.5999999999999999,
+          0.5999999999999999,
+          0.5999999999999999,
+          0.5999999999999999,
+          0.5999999999999999,
+          0.5999999999999999
+        ],
+        "share": {
+          "physiological_breathing": 0.33513333333333334,
+          "physiological_grounding": 0,
+          "cognitive_reframe": 0.3284666666666667,
+          "behavioral_micro_action": 0.3364
+        },
+        "differsFromFixed": 0,
+        "vsFixed": {
+          "mean": 0,
+          "low": 0,
+          "high": 0
+        }
+      }
+    },
+    "individual": {
+      "random": {
+        "success": 0.45838046251934955,
+        "poorRate": 0.48736666666666667,
+        "silentRate": 0,
+        "curve": [
+          0.4581530251165014,
+          0.459290739937186,
+          0.45657583830959436,
+          0.46079172050813694,
+          0.457909758869621,
+          0.45756169237507066
+        ],
+        "share": {
+          "physiological_breathing": 0.2616,
+          "physiological_grounding": 0.26076666666666665,
+          "cognitive_reframe": 0.26403333333333334,
+          "behavioral_micro_action": 0.2136
+        },
+        "differsFromFixed": 0.7378,
+        "vsFixed": {
+          "mean": -0.14597905475877163,
+          "low": -0.15492381914609776,
+          "high": -0.13704315654776641
+        }
+      },
+      "fixed": {
+        "success": 0.604359517278159,
+        "poorRate": 0.1747,
+        "silentRate": 0,
+        "curve": [
+          0.6056107024428514,
+          0.5994180477594021,
+          0.6063895949405184,
+          0.6069678046329401,
+          0.6045355993000234,
+          0.6032353545930048
+        ],
+        "share": {
+          "physiological_breathing": 0.3321,
+          "physiological_grounding": 0,
+          "cognitive_reframe": 0.3348333333333333,
+          "behavioral_micro_action": 0.3330666666666667
+        },
+        "differsFromFixed": 0,
+        "vsFixed": {
+          "mean": 0,
+          "low": 0,
+          "high": 0
+        }
+      },
+      "previous": {
+        "success": 0.6046319727098787,
+        "poorRate": 0.17376666666666668,
+        "silentRate": 0.0021666666666666666,
+        "curve": [
+          0.6056414461663776,
+          0.600166893961671,
+          0.606831631786467,
+          0.6070366556027027,
+          0.6048110031790738,
+          0.6033042055627674
+        ],
+        "share": {
+          "physiological_breathing": 0.331,
+          "physiological_grounding": 0.0011,
+          "cognitive_reframe": 0.3348333333333333,
+          "behavioral_micro_action": 0.3309
+        },
+        "differsFromFixed": 0.003266666666666667,
+        "vsFixed": {
+          "mean": 0.00027245543171986044,
+          "low": 0.0000013930615011458204,
+          "high": 0.0005768470890090071
+        }
+      },
+      "current": {
+        "success": 0.6090087053088346,
+        "poorRate": 0.16386666666666666,
+        "silentRate": 0,
+        "curve": [
+          0.6059621339640999,
+          0.6012800816732563,
+          0.6091978660503692,
+          0.6124452073589126,
+          0.6123402859342628,
+          0.6128266568718913
+        ],
+        "share": {
+          "physiological_breathing": 0.3206333333333333,
+          "physiological_grounding": 0.0264,
+          "cognitive_reframe": 0.3271,
+          "behavioral_micro_action": 0.3258666666666667
+        },
+        "differsFromFixed": 0.035166666666666666,
+        "vsFixed": {
+          "mean": 0.004649188030675343,
+          "low": 0.002776291599786658,
+          "high": 0.006551394708740683
+        }
+      },
+      "greedy": {
+        "success": 0.6110510197999153,
+        "poorRate": 0.16053333333333333,
+        "silentRate": 0,
+        "curve": [
+          0.6002006422392411,
+          0.5971841026459953,
+          0.6088960354550436,
+          0.6143011608010852,
+          0.6217390887663538,
+          0.6239850888915178
+        ],
+        "share": {
+          "physiological_breathing": 0.29836666666666667,
+          "physiological_grounding": 0.1128,
+          "cognitive_reframe": 0.2962,
+          "behavioral_micro_action": 0.29263333333333336
+        },
+        "differsFromFixed": 0.16293333333333335,
+        "vsFixed": {
+          "mean": 0.006691502521749474,
+          "low": 0.002678783907908949,
+          "high": 0.010421244617445424
+        }
+      },
+      "thompson": {
+        "success": 0.5529671466969159,
+        "poorRate": 0.2891666666666667,
+        "silentRate": 0,
+        "curve": [
+          0.5234806753862804,
+          0.5391538154527554,
+          0.5537946303367391,
+          0.559129970423258,
+          0.569063561879038,
+          0.5731802267033134
+        ],
+        "share": {
+          "physiological_breathing": 0.2875333333333333,
+          "physiological_grounding": 0.20116666666666666,
+          "cognitive_reframe": 0.27143333333333336,
+          "behavioral_micro_action": 0.23986666666666667
+        },
+        "differsFromFixed": 0.44566666666666666,
+        "vsFixed": {
+          "mean": -0.05139237058122592,
+          "low": -0.057184676970670735,
+          "high": -0.04588014027760628
+        }
+      },
+      "oracle": {
+        "success": 0.6884515627026948,
+        "poorRate": 0,
+        "silentRate": 0,
+        "curve": [
+          0.687667013700725,
+          0.6869499513466145,
+          0.6885455943139135,
+          0.6897408650919661,
+          0.6906458124851049,
+          0.6871601392777145
+        ],
+        "share": {
+          "physiological_breathing": 0.31976666666666664,
+          "physiological_grounding": 0.15093333333333334,
+          "cognitive_reframe": 0.2786666666666667,
+          "behavioral_micro_action": 0.2506333333333333
+        },
+        "differsFromFixed": 0.41646666666666665,
+        "vsFixed": {
+          "mean": 0.08409204542454968,
+          "low": 0.07712855722414126,
+          "high": 0.090858985467721
+        }
+      }
+    },
+    "drift": {
+      "random": {
+        "success": 0.45566476805986406,
+        "poorRate": 0.4891666666666667,
+        "silentRate": 0,
+        "curve": [
+          0.45286411261222936,
+          0.45577656574995035,
+          0.45401164468735916,
+          0.45774762720156364,
+          0.45443415317767655,
+          0.45915450493040244
+        ],
+        "share": {
+          "physiological_breathing": 0.26303333333333334,
+          "physiological_grounding": 0.2643,
+          "cognitive_reframe": 0.2587,
+          "behavioral_micro_action": 0.21396666666666667
+        },
+        "differsFromFixed": 0.7377666666666667,
+        "vsFixed": {
+          "mean": -0.14457622193573663,
+          "low": -0.15101623305793174,
+          "high": -0.13815030368765932
+        }
+      },
+      "fixed": {
+        "success": 0.6002409899956163,
+        "poorRate": 0.17186666666666667,
+        "silentRate": 0,
+        "curve": [
+          0.6007719738559897,
+          0.6015130906710706,
+          0.5981900345682951,
+          0.5994531535497569,
+          0.5998208220807115,
+          0.6016968652477777
+        ],
+        "share": {
+          "physiological_breathing": 0.3353,
+          "physiological_grounding": 0,
+          "cognitive_reframe": 0.3345666666666667,
+          "behavioral_micro_action": 0.33013333333333333
+        },
+        "differsFromFixed": 0,
+        "vsFixed": {
+          "mean": 0,
+          "low": 0,
+          "high": 0
+        }
+      },
+      "previous": {
+        "success": 0.6000842072684628,
+        "poorRate": 0.17246666666666666,
+        "silentRate": 0.0021,
+        "curve": [
+          0.601005608565944,
+          0.6008257577482082,
+          0.5976256671490697,
+          0.5994816547374688,
+          0.5998696901622144,
+          0.6016968652477777
+        ],
+        "share": {
+          "physiological_breathing": 0.3322,
+          "physiological_grounding": 0.0031,
+          "cognitive_reframe": 0.3345666666666667,
+          "behavioral_micro_action": 0.32803333333333334
+        },
+        "differsFromFixed": 0.0052,
+        "vsFixed": {
+          "mean": -0.00015678272715314301,
+          "low": -0.0005021604677995486,
+          "high": 0.00017732674540225379
+        }
+      },
+      "current": {
+        "success": 0.6001992373656062,
+        "poorRate": 0.17156666666666667,
+        "silentRate": 0,
+        "curve": [
+          0.6005586667744837,
+          0.6002893511126003,
+          0.6013598193543319,
+          0.5970277021576889,
+          0.5992726669486191,
+          0.6026872178458216
+        ],
+        "share": {
+          "physiological_breathing": 0.3162,
+          "physiological_grounding": 0.026266666666666667,
+          "cognitive_reframe": 0.3327333333333333,
+          "behavioral_micro_action": 0.3248
+        },
+        "differsFromFixed": 0.03183333333333333,
+        "vsFixed": {
+          "mean": -0.00004175263000944962,
+          "low": -0.0013438968137779485,
+          "high": 0.0012746182971186076
+        }
+      },
+      "greedy": {
+        "success": 0.5938259325371879,
+        "poorRate": 0.18526666666666666,
+        "silentRate": 0,
+        "curve": [
+          0.5951772193991959,
+          0.598443557024235,
+          0.6038884338696948,
+          0.5749133068977909,
+          0.5902560700595025,
+          0.6002770079726167
+        ],
+        "share": {
+          "physiological_breathing": 0.2879333333333333,
+          "physiological_grounding": 0.12486666666666667,
+          "cognitive_reframe": 0.29663333333333336,
+          "behavioral_micro_action": 0.29056666666666664
+        },
+        "differsFromFixed": 0.17433333333333334,
+        "vsFixed": {
+          "mean": -0.006415057458427656,
+          "low": -0.009532845651530363,
+          "high": -0.003170264517357509
+        }
+      },
+      "thompson": {
+        "success": 0.5324662638311075,
+        "poorRate": 0.32443333333333335,
+        "silentRate": 0,
+        "curve": [
+          0.523803783521281,
+          0.534165481146816,
+          0.5418867452829592,
+          0.5155443102967373,
+          0.5354826621070436,
+          0.5439146006317608
+        ],
+        "share": {
+          "physiological_breathing": 0.2843333333333333,
+          "physiological_grounding": 0.2072,
+          "cognitive_reframe": 0.26603333333333334,
+          "behavioral_micro_action": 0.24243333333333333
+        },
+        "differsFromFixed": 0.4551,
+        "vsFixed": {
+          "mean": -0.0677747261645003,
+          "low": -0.07181767585453774,
+          "high": -0.06365732649873229
+        }
+      },
+      "oracle": {
+        "success": 0.6833513153514844,
+        "poorRate": 0,
+        "silentRate": 0,
+        "curve": [
+          0.6815218943564753,
+          0.680683558385814,
+          0.6791985122166424,
+          0.6857429886003801,
+          0.6860868427408029,
+          0.686874095808625
+        ],
+        "share": {
+          "physiological_breathing": 0.3073666666666667,
+          "physiological_grounding": 0.15453333333333333,
+          "cognitive_reframe": 0.2795,
+          "behavioral_micro_action": 0.2586
+        },
+        "differsFromFixed": 0.4303666666666667,
+        "vsFixed": {
+          "mean": 0.08311032535585604,
+          "low": 0.07840047103258317,
+          "high": 0.08840816947967452
+        }
+      }
+    },
+    "hidden_best": {
+      "random": {
+        "success": 0.31069333333341825,
+        "poorRate": 0.7366333333333334,
+        "silentRate": 0,
+        "curve": [
+          0.30864000000000114,
+          0.31696000000000085,
+          0.312800000000001,
+          0.3176000000000011,
+          0.30944000000000094,
+          0.29872000000000126
+        ],
+        "share": {
+          "physiological_breathing": 0.26306666666666667,
+          "physiological_grounding": 0.2633666666666667,
+          "cognitive_reframe": 0.2653333333333333,
+          "behavioral_micro_action": 0.20823333333333333
+        },
+        "differsFromFixed": 0.7376,
+        "vsFixed": {
+          "mean": 0.21069333333333365,
+          "low": 0.2068266666666671,
+          "high": 0.21461333333333377
+        }
+      },
+      "fixed": {
+        "success": 0.09999999999994556,
+        "poorRate": 1,
+        "silentRate": 0,
+        "curve": [
+          0.10000000000000088,
+          0.10000000000000088,
+          0.10000000000000088,
+          0.10000000000000088,
+          0.10000000000000088,
+          0.10000000000000088
+        ],
+        "share": {
+          "physiological_breathing": 0.334,
+          "physiological_grounding": 0,
+          "cognitive_reframe": 0.3321,
+          "behavioral_micro_action": 0.3339
+        },
+        "differsFromFixed": 0,
+        "vsFixed": {
+          "mean": 0,
+          "low": 0,
+          "high": 0
+        }
+      },
+      "previous": {
+        "success": 0.1295899999999434,
+        "poorRate": 0.9714,
+        "silentRate": 0.022366666666666667,
+        "curve": [
+          0.10406000000000087,
+          0.1381000000000003,
+          0.15963999999999984,
+          0.13796000000000047,
+          0.12144000000000088,
+          0.11634000000000087
+        ],
+        "share": {
+          "physiological_breathing": 0.3054,
+          "physiological_grounding": 0.0286,
+          "cognitive_reframe": 0.3321,
+          "behavioral_micro_action": 0.31153333333333333
+        },
+        "differsFromFixed": 0.05096666666666667,
+        "vsFixed": {
+          "mean": 0.02958999999999995,
+          "low": 0.026879999999999963,
+          "high": 0.032239999999999935
+        }
+      },
+      "current": {
+        "success": 0.4713600000000163,
+        "poorRate": 0.5358,
+        "silentRate": 0,
+        "curve": [
+          0.12688000000000077,
+          0.2784000000000003,
+          0.4510399999999999,
+          0.576640000000001,
+          0.6656000000000002,
+          0.7295999999999994
+        ],
+        "share": {
+          "physiological_breathing": 0.12393333333333334,
+          "physiological_grounding": 0.4642,
+          "cognitive_reframe": 0.1755,
+          "behavioral_micro_action": 0.23636666666666667
+        },
+        "differsFromFixed": 0.49516666666666664,
+        "vsFixed": {
+          "mean": 0.37135999999999997,
+          "low": 0.3631200000000001,
+          "high": 0.379813333333333
+        }
+      },
+      "greedy": {
+        "success": 0.7052266666667284,
+        "poorRate": 0.24346666666666666,
+        "silentRate": 0,
+        "curve": [
+          0.3184000000000013,
+          0.5971200000000002,
+          0.7487999999999994,
+          0.8281599999999963,
+          0.8619199999999946,
+          0.8769599999999934
+        ],
+        "share": {
+          "physiological_breathing": 0.06833333333333333,
+          "physiological_grounding": 0.7565333333333333,
+          "cognitive_reframe": 0.0718,
+          "behavioral_micro_action": 0.10333333333333333
+        },
+        "differsFromFixed": 0.7948666666666667,
+        "vsFixed": {
+          "mean": 0.6052266666666657,
+          "low": 0.5988533333333323,
+          "high": 0.6115733333333323
+        }
+      },
+      "thompson": {
+        "success": 0.5314933333333127,
+        "poorRate": 0.46063333333333334,
+        "silentRate": 0,
+        "curve": [
+          0.3145600000000009,
+          0.4296,
+          0.5198400000000001,
+          0.5950400000000005,
+          0.6419200000000007,
+          0.6880000000000013
+        ],
+        "share": {
+          "physiological_breathing": 0.1589,
+          "physiological_grounding": 0.5393666666666667,
+          "cognitive_reframe": 0.1567,
+          "behavioral_micro_action": 0.14503333333333332
+        },
+        "differsFromFixed": 0.7386666666666667,
+        "vsFixed": {
+          "mean": 0.4314933333333331,
+          "low": 0.4249866666666666,
+          "high": 0.4373866666666665
+        }
+      },
+      "oracle": {
+        "success": 0.9000000000004164,
+        "poorRate": 0,
+        "silentRate": 0,
+        "curve": [
+          0.8999999999999925,
+          0.8999999999999925,
+          0.8999999999999925,
+          0.8999999999999925,
+          0.8999999999999925,
+          0.8999999999999925
+        ],
+        "share": {
+          "physiological_breathing": 0,
+          "physiological_grounding": 1,
+          "cognitive_reframe": 0,
+          "behavioral_micro_action": 0
+        },
+        "differsFromFixed": 1,
+        "vsFixed": {
+          "mean": 0.800000000000007,
+          "low": 0.800000000000007,
+          "high": 0.800000000000007
+        }
+      }
+    }
+  },
+  "settings": [
+    {
+      "priorStrength": 4,
+      "switchMargin": 0,
+      "discount": 1,
+      "gain": {
+        "rules_fit": -0.026500000000067137,
+        "individual": 0.01261239718176832,
+        "drift": -0.011222820072815609,
+        "hidden_best": 0.6009999999999398
+      }
+    },
+    {
+      "priorStrength": 4,
+      "switchMargin": 0.1,
+      "discount": 0.95,
+      "gain": {
+        "rules_fit": -0.005433333333348722,
+        "individual": 0.009901411725058207,
+        "drift": -0.0014120744162587906,
+        "hidden_best": 0.4465000000000193
+      }
+    },
+    {
+      "priorStrength": 4,
+      "switchMargin": 0.15,
+      "discount": 1,
+      "gain": {
+        "rules_fit": -0.0026833333333414755,
+        "individual": 0.006553183724363643,
+        "drift": -0.0012782321997354407,
+        "hidden_best": 0.3724000000000614
+      }
+    },
+    {
+      "priorStrength": 8,
+      "switchMargin": 0.05,
+      "discount": 1,
+      "gain": {
+        "rules_fit": -0.005033333333347323,
+        "individual": 0.007765695406713347,
+        "drift": -0.0022673838307807337,
+        "hidden_best": 0.39650000000004804
+      }
+    },
+    {
+      "priorStrength": 8,
+      "switchMargin": 0.05,
+      "discount": 0.95,
+      "gain": {
+        "rules_fit": -0.003550000000009712,
+        "individual": 0.005809238969405439,
+        "drift": -0.0014998483763688508,
+        "hidden_best": 0.33996666666674175
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "episodes": 60,
+      "priorStrength": 4,
+      "discount": 0.95,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.02235000000003029,
+          "thompson": -0.08976666666677657
+        },
+        "individual": {
+          "greedy": 0.016221011186633993,
+          "thompson": -0.036065885615447546
+        },
+        "drift": {
+          "greedy": -0.006483098500382201,
+          "thompson": -0.06858182421077463
+        }
+      }
+    },
+    {
+      "episodes": 60,
+      "priorStrength": 4,
+      "discount": 1,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.02583333333336868,
+          "thompson": -0.09091666666677711
+        },
+        "individual": {
+          "greedy": 0.015794585526212823,
+          "thompson": -0.032601635571615994
+        },
+        "drift": {
+          "greedy": -0.009280198163394537,
+          "thompson": -0.067574231996537
+        }
+      }
+    },
+    {
+      "episodes": 60,
+      "priorStrength": 10,
+      "discount": 0.95,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.007333333333345626,
+          "thompson": -0.0637333333334148
+        },
+        "individual": {
+          "greedy": 0.010323993938153198,
+          "thompson": -0.0255380516473388
+        },
+        "drift": {
+          "greedy": -0.0028268724017433966,
+          "thompson": -0.04936514990183649
+        }
+      }
+    },
+    {
+      "episodes": 60,
+      "priorStrength": 10,
+      "discount": 1,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.008633333333346704,
+          "thompson": -0.06448333333341649
+        },
+        "individual": {
+          "greedy": 0.012978260349526538,
+          "thompson": -0.02360976892554878
+        },
+        "drift": {
+          "greedy": -0.004035269202240621,
+          "thompson": -0.04922248036059307
+        }
+      }
+    },
+    {
+      "episodes": 60,
+      "priorStrength": 20,
+      "discount": 0.95,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.0019833333333365566,
+          "thompson": -0.04036666666672395
+        },
+        "individual": {
+          "greedy": 0.004153652070528535,
+          "thompson": -0.017602596401653625
+        },
+        "drift": {
+          "greedy": -0.0005273965840842942,
+          "thompson": -0.030914340443586208
+        }
+      }
+    },
+    {
+      "episodes": 60,
+      "priorStrength": 20,
+      "discount": 1,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.002466666666670947,
+          "thompson": -0.040950000000057774
+        },
+        "individual": {
+          "greedy": 0.005561695701975511,
+          "thompson": -0.014637145463453516
+        },
+        "drift": {
+          "greedy": -0.002229970291277472,
+          "thompson": -0.02997029134005791
+        }
+      }
+    },
+    {
+      "episodes": 240,
+      "priorStrength": 4,
+      "discount": 0.95,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.015687499999905707,
+          "thompson": -0.08887499999955828
+        },
+        "individual": {
+          "greedy": 0.0375255415766238,
+          "thompson": -0.007035877407001401
+        },
+        "drift": {
+          "greedy": 0.007274258869121919,
+          "thompson": -0.04143701301135194
+        }
+      }
+    },
+    {
+      "episodes": 240,
+      "priorStrength": 4,
+      "discount": 1,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.019770833333221494,
+          "thompson": -0.08309583333291193
+        },
+        "individual": {
+          "greedy": 0.037943718704784524,
+          "thompson": 0.012735445402037637
+        },
+        "drift": {
+          "greedy": -0.0010313356070859037,
+          "thompson": -0.040185685679277494
+        }
+      }
+    },
+    {
+      "episodes": 240,
+      "priorStrength": 10,
+      "discount": 0.95,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.005591666666635353,
+          "thompson": -0.061558333333013415
+        },
+        "individual": {
+          "greedy": 0.02598767547889891,
+          "thompson": -0.004092800537329189
+        },
+        "drift": {
+          "greedy": 0.004088614223962228,
+          "thompson": -0.03129340709823536
+        }
+      }
+    },
+    {
+      "episodes": 240,
+      "priorStrength": 10,
+      "discount": 1,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.007466666666623545,
+          "thompson": -0.060141666666351346
+        },
+        "individual": {
+          "greedy": 0.03555470095610391,
+          "thompson": 0.01570208279050689
+        },
+        "drift": {
+          "greedy": -0.0011533307482691768,
+          "thompson": -0.02934561556460935
+        }
+      }
+    },
+    {
+      "episodes": 240,
+      "priorStrength": 20,
+      "discount": 0.95,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.0024749999999825745,
+          "thompson": -0.03974166666643175
+        },
+        "individual": {
+          "greedy": 0.012051209750425063,
+          "thompson": -0.003417891668199946
+        },
+        "drift": {
+          "greedy": 0.001591133027098679,
+          "thompson": -0.020232132640089495
+        }
+      }
+    },
+    {
+      "episodes": 240,
+      "priorStrength": 20,
+      "discount": 1,
+      "gain": {
+        "rules_fit": {
+          "greedy": -0.0029624999999822155,
+          "thompson": -0.03955416666643652
+        },
+        "individual": {
+          "greedy": 0.02517145464131776,
+          "thompson": 0.012812582710657217
+        },
+        "drift": {
+          "greedy": 0.0013511209780313616,
+          "thompson": -0.0183410089218079
+        }
+      }
+    }
+  ]
+}
