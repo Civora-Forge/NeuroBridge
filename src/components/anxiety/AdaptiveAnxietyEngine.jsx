@@ -40,11 +40,12 @@ import { InterventionId } from "./domain/anxietyTypes";
 import { deriveAnxietyState } from "./domain/anxietyStateEngine";
 import { reasonAnxietyPattern } from "./domain/anxietyReasoner";
 import { rankAnxietyCandidates } from "./planning/anxietyRanker";
+import { ANXIETY_MODULE_ID, INTERVENTION_TYPE } from "./adaptation/anxietyLearnedFit";
 
 // Engine integration imports
 import { useFeatureAdaptation } from "@/hooks/useFeatureAdaptation";
 import { useReflectionSignals } from "@/adaptive/reflection/useReflectionSignals";
-import { saveInterventionOutcome } from "@/support/persistence/role4Store";
+import { listInterventionOutcomes, saveInterventionOutcome } from "@/support/persistence/role4Store";
 import { mapSubjectiveOutcomeToRating } from "@/adaptive/reflection/outcomeRatings";
 import {
   InterventionStatus,
@@ -53,20 +54,6 @@ import {
   PrivacyLevel,
 } from "@/support/schemas/supportSchemas";
 import { ROLE4_SCHEMA_VERSION } from "@/support/schemas/storageKeys";
-
-const ANXIETY_MODULE_ID = "anxiety.hub";
-
-// Mapping between strategy IDs (Tier 9) and InterventionIds (feature-local)
-const STRATEGY_TO_INTERVENTION = {
-  [`${ANXIETY_MODULE_ID}:guided_breathing`]: InterventionId.PHYSIOLOGICAL_BREATHING,
-  [`${ANXIETY_MODULE_ID}:grounding_exercise`]: InterventionId.PHYSIOLOGICAL_GROUNDING,
-  [`${ANXIETY_MODULE_ID}:cognitive_reframe`]: InterventionId.COGNITIVE_REFRAME,
-  [`${ANXIETY_MODULE_ID}:micro_action`]: InterventionId.BEHAVIORAL_MICRO_ACTION,
-};
-
-const INTERVENTION_TO_STRATEGY = Object.fromEntries(
-  Object.entries(STRATEGY_TO_INTERVENTION).map(([strategyId, interventionId]) => [interventionId, strategyId])
-);
 
 // Intervention Execution Components
 import BreathingExecution from "./interventions/BreathingExecution";
@@ -128,12 +115,15 @@ export default function AdaptiveAnxietyEngine() {
     role4Signals: reflection.signals,
   });
 
-  // Translate the engine's Tier-9 learned strategy references into feature
-  // InterventionIds that the ranker can apply to candidate scores.
-  const preferredInterventionId =
-    STRATEGY_TO_INTERVENTION[adaptation.signals?.preferredStrategyId] ?? null;
-  const deprioritizedInterventionId =
-    STRATEGY_TO_INTERVENTION[adaptation.signals?.deprioritizedStrategyId] ?? null;
+  // The user's own outcomes, which the ranker weighs per situation. Learning
+  // applies only while both the adaptive engine and reflection are enabled;
+  // `reflection.signals` changes after each recorded outcome.
+  const learningEnabled = adaptation.enabled && reflection.enabled;
+  const outcomes = useMemo(
+    () => (learningEnabled ? listInterventionOutcomes(userId) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [learningEnabled, userId, reflection.signals],
+  );
 
   // 1. Derive Multi-Dimensional State from Passive Context + Optional Clarification
   const derivedState = useMemo(() => {
@@ -149,15 +139,14 @@ export default function AdaptiveAnxietyEngine() {
     return reasonAnxietyPattern(derivedState);
   }, [derivedState]);
 
-  // 3. Rank interventions from situational fit + engine Tier-9 overlay
+  // 3. Rank interventions from situational fit + what helped in this situation
   const planResult = useMemo(() => {
     return rankAnxietyCandidates({
       state: derivedState,
       reasoningResult,
-      preferredInterventionId,
-      deprioritizedInterventionId,
+      outcomes,
     });
-  }, [derivedState, reasoningResult, preferredInterventionId, deprioritizedInterventionId]);
+  }, [derivedState, reasoningResult, outcomes]);
 
   // Handle Demo Scenario Click
   const handleRunDemoScenario = (scenarioRunner) => {
@@ -231,8 +220,7 @@ export default function AdaptiveAnxietyEngine() {
         : "partially_completed";
     const now = new Date().toISOString();
     const interventionType =
-      INTERVENTION_TO_STRATEGY[pendingOutcomeRecord.interventionId]?.split(":")[1] ??
-      pendingOutcomeRecord.interventionId;
+      INTERVENTION_TYPE[pendingOutcomeRecord.interventionId] ?? pendingOutcomeRecord.interventionId;
 
     const outcomeRecord = saveInterventionOutcome(userId, {
       schemaVersion: ROLE4_SCHEMA_VERSION,
@@ -286,8 +274,7 @@ export default function AdaptiveAnxietyEngine() {
     const tempPlan = rankAnxietyCandidates({
       state: tempState,
       reasoningResult: tempReasoning,
-      preferredInterventionId,
-      deprioritizedInterventionId,
+      outcomes,
     });
     handleStartIntervention(tempPlan.recommendedIntervention.id);
   };

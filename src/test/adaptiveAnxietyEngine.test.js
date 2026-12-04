@@ -210,71 +210,97 @@ describe("Low-Cognitive-Load Adaptive Anxiety Engine", () => {
     });
   });
 
-  describe("5. Tier 9 Learned Overlay (Engine-Driven Personalization)", () => {
-    it("promotes a preferred intervention with the engine's Tier 9 strategy reference", () => {
-      // Cognitive state: breathing is not the situational winner and sits
-      // below the score cap, so the Tier 9 boost is measurable.
-      const state = deriveAnxietyState({ contextSnapshot: scenario2_cognitiveSnapshot });
-      const reasoning = reasonAnxietyPattern(state);
+  describe("5. Learned fit from the user's own outcomes", () => {
+    const situation = (snapshot) => {
+      const state = deriveAnxietyState({ contextSnapshot: snapshot });
+      return { state, reasoningResult: reasonAnxietyPattern(state) };
+    };
+    const worry = situation(scenario2_cognitiveSnapshot);
+    const avoidance = situation(scenario3_avoidanceSnapshot);
+    const physical = situation(scenario1_physiologicalSnapshot);
+    const rated = (interventionType, rating, count, { reasoningResult }) =>
+      Array.from({ length: count }, (_, i) => ({
+        moduleId: "anxiety.hub",
+        interventionType,
+        rating,
+        completed: true,
+        metrics: { patternType: reasoningResult.pattern },
+        createdAt: new Date(1000 * (i + 1)).toISOString(),
+      }));
+    const top = (input, outcomes) =>
+      rankAnxietyCandidates({ ...input, outcomes }).recommendedIntervention;
 
-      const baseline = rankAnxietyCandidates({ state, reasoningResult: reasoning });
-      const learned = rankAnxietyCandidates({
-        state,
-        reasoningResult: reasoning,
-        preferredInterventionId: InterventionId.PHYSIOLOGICAL_BREATHING,
-      });
-
-      const baselineBreathing = baseline.allCandidates.find(
-        (c) => c.id === InterventionId.PHYSIOLOGICAL_BREATHING
-      );
-      const learnedBreathing = learned.allCandidates.find(
-        (c) => c.id === InterventionId.PHYSIOLOGICAL_BREATHING
-      );
-
-      expect(baselineBreathing.score).toBeLessThan(1);
-      expect(learnedBreathing.score).toBeGreaterThan(baselineBreathing.score);
-      expect(learnedBreathing.personalizationNote).toMatch(/Adapted from your history/);
+    it("keeps the situational choice after a single bad rating", () => {
+      expect(top(worry, rated("cognitive_reframe", 1, 1, worry)).id).toBe(InterventionId.COGNITIVE_REFRAME);
     });
 
-    it("deprioritizes a strategy the engine deprioritized", () => {
-      const state = deriveAnxietyState({ contextSnapshot: scenario2_cognitiveSnapshot });
-      const reasoning = reasonAnxietyPattern(state);
+    it("offers an alternative after repeated bad ratings and says why", () => {
+      const pick = top(worry, rated("cognitive_reframe", 1, 10, worry));
+      expect(pick.id).not.toBe(InterventionId.COGNITIVE_REFRAME);
+      expect(pick.personalizationNote).toMatch(/here is another option/);
+    });
 
-      const baseline = rankAnxietyCandidates({ state, reasoningResult: reasoning });
-      const learned = rankAnxietyCandidates({
-        state,
-        reasoningResult: reasoning,
-        deprioritizedInterventionId: InterventionId.COGNITIVE_REFRAME,
+    it("counts \"same\" as not helping", () => {
+      expect(top(worry, rated("cognitive_reframe", 3, 10, worry)).id).not.toBe(InterventionId.COGNITIVE_REFRAME);
+    });
+
+    it("promotes the option with the best results, whatever its listing order", () => {
+      const pick = top(worry, [
+        ...rated("cognitive_reframe", 1, 8, worry),
+        ...rated("guided_breathing", 5, 3, worry),
+        ...rated("guided_breathing", 1, 2, worry),
+        ...rated("grounding_exercise", 5, 8, worry),
+      ]);
+      expect(pick.id).toBe(InterventionId.PHYSIOLOGICAL_GROUNDING);
+      expect(pick.personalizationNote).toMatch(/has helped you before/);
+    });
+
+    it("does not carry ratings over to a different situation", () => {
+      const outcomes = rated("cognitive_reframe", 1, 10, worry);
+      expect(rankAnxietyCandidates({ ...avoidance, outcomes })).toEqual(rankAnxietyCandidates(avoidance));
+    });
+
+    it("never goes silent because of bad ratings", () => {
+      const everythingFailed = ["guided_breathing", "grounding_exercise", "cognitive_reframe", "micro_action"]
+        .flatMap((type) => rated(type, 1, 20, avoidance));
+      expect(rankAnxietyCandidates({ ...avoidance, outcomes: everythingFailed }).isMonitorOnly).toBe(false);
+    });
+
+    it("stays quiet at a stable baseline whatever the ratings", () => {
+      const stable = situation(scenario4_stableBaselineSnapshot);
+      const outcomes = rated("guided_breathing", 5, 20, stable);
+      expect(rankAnxietyCandidates({ ...stable, outcomes }).isMonitorOnly).toBe(true);
+    });
+
+    it("never promotes a contraindicated intervention", () => {
+      const state = deriveAnxietyState({
+        contextSnapshot: scenario1_physiologicalSnapshot,
+        semanticClarification: "body",
       });
+      const acute = { state, reasoningResult: reasonAnxietyPattern(state) };
+      const pick = top(acute, [
+        ...rated("cognitive_reframe", 5, 30, acute),
+        ...rated("guided_breathing", 1, 30, acute),
+      ]);
+      expect(pick.id).toBe(InterventionId.PHYSIOLOGICAL_GROUNDING);
+    });
 
-      const baselineReframe = baseline.allCandidates.find(
-        (c) => c.id === InterventionId.COGNITIVE_REFRAME
-      );
-      const learnedReframe = learned.allCandidates.find(
-        (c) => c.id === InterventionId.COGNITIVE_REFRAME
-      );
-
-      expect(learnedReframe.score).toBeLessThan(baselineReframe.score);
-      expect(learnedReframe.personalizationNote).toMatch(/de-emphasized/);
+    it("ignores other modules, unrated records and malformed input", () => {
+      const noise = [
+        ...rated("cognitive_reframe", 1, 10, worry).map((o) => ({ ...o, moduleId: "support.grounding" })),
+        ...rated("cognitive_reframe", undefined, 10, worry),
+        ...rated("calm_space", 1, 10, worry),
+        null,
+        {},
+      ];
+      expect(rankAnxietyCandidates({ ...worry, outcomes: noise })).toEqual(rankAnxietyCandidates(worry));
+      expect(rankAnxietyCandidates({ ...worry, outcomes: null })).toEqual(rankAnxietyCandidates(worry));
     });
 
     it("produces identical results for identical inputs (determinism)", () => {
-      const state = deriveAnxietyState({ contextSnapshot: scenario1_physiologicalSnapshot });
-      const reasoning = reasonAnxietyPattern(state);
-
-      const first = rankAnxietyCandidates({
-        state,
-        reasoningResult: reasoning,
-        preferredInterventionId: InterventionId.PHYSIOLOGICAL_BREATHING,
-      });
-      const second = rankAnxietyCandidates({
-        state,
-        reasoningResult: reasoning,
-        preferredInterventionId: InterventionId.PHYSIOLOGICAL_BREATHING,
-      });
-
-      expect(first.allCandidates.map((c) => [c.id, c.score])).toEqual(
-        second.allCandidates.map((c) => [c.id, c.score])
+      const outcomes = rated("guided_breathing", 5, 4, physical);
+      expect(rankAnxietyCandidates({ ...physical, outcomes })).toEqual(
+        rankAnxietyCandidates({ ...physical, outcomes: [...outcomes].reverse() })
       );
     });
   });
@@ -305,12 +331,13 @@ describe("Low-Cognitive-Load Adaptive Anxiety Engine", () => {
       expect(s4.isMonitorOnly).toBe(true);
     });
 
-    it("Scenario 5: Tier 9 learned preference moves scores but situational fit decides the winner", () => {
+    it("Scenario 5: ratings shape the situation they came from and no other", () => {
       const s5 = runScenario5_PersonalizedAdaptation("demo_user_5");
       expect(s5.learningConfirmed).toBe(true);
       expect(s5.strategyEffectiveness["anxiety.hub:guided_breathing"]).toBe(1);
       expect(s5.physiologicalEpisode.personalizationNote).toMatch(/Adapted from your history/);
-      expect(s5.cognitiveEpisode.personalizationNote).toMatch(/Adapted from your history/);
+      expect(s5.cognitiveEpisode.personalizationNote).toBeNull();
+      expect(s5.cognitiveEpisode.breathingScore).toBe(s5.cognitiveEpisode.breathingScoreBaseline);
       expect(s5.stateSpecificTopRecommendation).toBe(true);
       expect(s5.physiologicalEpisode.topRecommendation).toBe(
         InterventionId.PHYSIOLOGICAL_BREATHING
